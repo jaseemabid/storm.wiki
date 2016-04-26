@@ -1,3 +1,17 @@
-** Message passing 
+** Message passing
 
-** Ring 
+** Ring
+
+   1. Spawn 100K actors
+   2. Get the list of addresses into `addressees`
+   3. Send `tail addresses` to `head addresses`
+   4.
+       #+BEGIN_SRC haskell
+         case message of
+             [] ->
+                 -- Finish the work by writing to a sync MVar
+              address:rest ->
+                  address ! rest
+         end
+       #+END_SRC
+   5. Measure the time taken
